@@ -1,11 +1,11 @@
 import Image from "next/image";
-import boardRoom from "../assets/image 4.png";
-import handshake from "../assets/image 5.png";
-import legalDoc from "../assets/image 6.png";
+import boardRoom from "../assets/14.jpg";
+import handshake from "../assets/16.jpg";
+import legalDoc from "../assets/17.jpg";
 
-import StrategyIcon from "../assets/app.svg";
-import HandsIcon from "../assets/hands.svg";
-import ClosingIcon from "../assets/closing.svg";
+import StrategyIcon from "../assets/14.jpg";
+import HandsIcon from "../assets/16.jpg";
+import ClosingIcon from "../assets/17.jpg";
 
 import SectionTitle from "./SectionTitle";
 

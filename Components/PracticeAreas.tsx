@@ -4,9 +4,9 @@ import Image from "next/image";
 import { Newsreader } from "next/font/google";
 import { Abhaya_Libre } from "next/font/google";
 
-import img1 from "../assets/Business handshake.png";
-import img2 from "../assets/Modern board room.png";
-import img3 from "../assets/Legal document.png";
+import img1 from "../assets//10.jpg";
+import img2 from "../assets/12.jpg";
+import img3 from "../assets/13.jpg";
 
 import SectionTitle from "./SectionTitle";
 

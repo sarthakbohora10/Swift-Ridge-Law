@@ -37,7 +37,7 @@ export default function Hero() {
             Legal Excellence · Strategic Thinking
           </p>
 
-          <h1 className="text-white text-5xl md:text-7xl font-serif leading-tight font-semibold">
+          <h1 className="text-white text-3xl md:text-7xl font-serif leading-tight font-semibold">
             Strategic Legal Counsel
             <br />
             for Modern Businesses
