@@ -57,7 +57,7 @@ export default function Contact() {
       } else {
         alert("Failed to send message.");
       }
-    } catch (error) {
+    } catch {
       alert("Something went wrong.");
     }
 

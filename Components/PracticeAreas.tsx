@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Newsreader } from "next/font/google";
 import { Abhaya_Libre } from "next/font/google";
 
 import img1 from "../assets//10.jpg";
@@ -10,7 +9,7 @@ import img3 from "../assets/13.jpg";
 
 import SectionTitle from "./SectionTitle";
 
-const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "700"] });
+
 const abhaya = Abhaya_Libre({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
 const areas = [
