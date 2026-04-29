@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import toast from "react-hot-toast";
 
 const areaOptions = [
   "Corporate Governance",
@@ -35,6 +36,8 @@ export default function Contact() {
     e.preventDefault();
     setLoading(true);
 
+    const toastId = toast.loading("Sending message...");
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -45,7 +48,7 @@ export default function Contact() {
       });
 
       if (res.ok) {
-        alert("Message sent successfully!");
+        toast.success("Message sent successfully!", { id: toastId });
 
         setForm({
           name: "",
@@ -55,10 +58,10 @@ export default function Contact() {
           message: "",
         });
       } else {
-        alert("Failed to send message.");
+        toast.error("Failed to send message.", { id: toastId });
       }
     } catch {
-      alert("Something went wrong.");
+      toast.error("Something went wrong.", { id: toastId });
     }
 
     setLoading(false);
@@ -85,7 +88,7 @@ export default function Contact() {
               Contact Us !
             </h2>
 
-            <div className="w-16 h-[2px] bg-[#C9A84C]" />npm 
+            <div className="w-16 h-[2px] bg-[#C9A84C]" />
 
             <p className="text-white/65 leading-relaxed max-w-lg">
               Begin an engagement with Swift Ridge Law.
@@ -113,7 +116,6 @@ export default function Contact() {
                   value={form.name}
                   onChange={handleChange}
                   required
-                  placeholder="Alexander Sterling"
                   className="w-full border-b border-gray-300 pb-3 outline-none focus:border-[#0B1B2A]"
                 />
               </div>
@@ -128,7 +130,6 @@ export default function Contact() {
                   value={form.email}
                   onChange={handleChange}
                   required
-                  placeholder="example@email.com"
                   className="w-full border-b border-gray-300 pb-3 outline-none focus:border-[#0B1B2A]"
                 />
               </div>
@@ -142,7 +143,6 @@ export default function Contact() {
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="+1 (000) 000-0000"
                   className="w-full border-b border-gray-300 pb-3 outline-none focus:border-[#0B1B2A]"
                 />
               </div>
@@ -159,7 +159,6 @@ export default function Contact() {
                   className="w-full border-b border-gray-300 pb-3 flex justify-between"
                 >
                   <span>{form.area}</span>
-
                   {dropdownOpen ? <FiChevronUp /> : <FiChevronDown />}
                 </button>
 
@@ -193,7 +192,6 @@ export default function Contact() {
                 value={form.message}
                 onChange={handleChange}
                 required
-                placeholder="Provide a brief summary..."
                 className="w-full border-b border-gray-300 pb-3 resize-none outline-none focus:border-[#0B1B2A]"
               />
             </div>
@@ -213,7 +211,6 @@ export default function Contact() {
           </form>
 
         </div>
-
       </div>
     </section>
   );
