@@ -43,7 +43,7 @@ export default function Hero() {
             for Modern Businesses
           </h1>
 
-          <div className="w-20 h-[2px] bg-[#C9A84C] mt-8 mb-8" />
+          <div className="w-20 h-0.5 bg-[#C9A84C] mt-8 mb-8" />
 
           <p className="text-white/75 text-base md:text-lg leading-relaxed max-w-xl">
             We help founders, operators and investors navigate

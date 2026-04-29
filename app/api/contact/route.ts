@@ -1,23 +1,18 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
     const { name, email, phone, area, message } = await req.json();
 
-    const FROM = process.env.EMAIL_FROM || "Test <onboarding@resend.dev>";
-    const TO = process.env.EMAIL_TO || "sarthakbohora1@gmail.com";
-
     const data = await resend.emails.send({
-      from: FROM,
-      to: [TO],
+      from: process.env.EMAIL_FROM!,
+      to: process.env.EMAIL_TO!,
       subject: "New Website Contact",
-
       headers: {
         "Reply-To": email,
       },
-
       html: `
         <h2>New Inquiry</h2>
         <p><b>Name:</b> ${name}</p>
@@ -28,10 +23,10 @@ export async function POST(req: Request) {
       `,
     });
 
-    return Response.json({ success: true, data });
+    return Response.json(data);
 
   } catch (error) {
     console.error(error);
-    return Response.json({ success: false });
+    return Response.json({ error: "Failed to send email" });
   }
 }
