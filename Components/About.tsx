@@ -3,7 +3,7 @@ import profile from "../assets/lawyer.png";
 
 export default function About() {
   return (
-    <section id="about" className="w-full bg-[#0B1B2A] py-24 md:py-32 text-white">
+    <section id="about" className="w-full bg-[#0B1B2A] py-24 md:py-32npm r text-white">
 
       <div className="max-w-[94%] mx-auto px-6 md:px-12 lg:px-16">
 
