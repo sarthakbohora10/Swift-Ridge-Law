@@ -6,13 +6,19 @@ export async function POST(req: Request) {
 
     const { name, email, phone, area, message } = await req.json();
 
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("Missing RESEND_API_KEY");
+    }
+
     const data = await resend.emails.send({
-      from: process.env.EMAIL_FROM!,
-      to: process.env.EMAIL_TO!,
+      from: process.env.EMAIL_FROM || "Test <onboarding@resend.dev>",
+      to: process.env.EMAIL_TO || "sarthakbohora1@gmail.com",
       subject: "New Website Contact",
+
       headers: {
         "Reply-To": email,
       },
+
       html: `
         <h2>New Inquiry</h2>
         <p><b>Name:</b> ${name}</p>
@@ -23,10 +29,10 @@ export async function POST(req: Request) {
       `,
     });
 
-    return Response.json(data);
+    return Response.json({ success: true, data });
 
   } catch (error) {
-    console.error(error);
-    return Response.json({ error: "Failed to send email" });
+    console.error("EMAIL ERROR:", error);
+    return Response.json({ success: false }, { status: 500 });
   }
 }
