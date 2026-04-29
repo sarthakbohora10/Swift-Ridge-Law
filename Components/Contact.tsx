@@ -85,7 +85,7 @@ export default function Contact() {
               Contact Us !
             </h2>
 
-            <div className="w-16 h-[2px] bg-[#C9A84C]" />
+            <div className="w-16 h-[2px] bg-[#C9A84C]" />npm 
 
             <p className="text-white/65 leading-relaxed max-w-lg">
               Begin an engagement with Swift Ridge Law.
