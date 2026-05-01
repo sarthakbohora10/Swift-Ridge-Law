@@ -6,7 +6,7 @@ import { Toaster } from "react-hot-toast";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Samuel Shaefer – Swift Ridge Law",
+  title: "Swift Ridge Law",
   description: "Strategic Counsel for Founders, Operators and Investors",
 };
 
