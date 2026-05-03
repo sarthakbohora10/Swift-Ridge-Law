@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import ToastProvider from "@/Components/ToastProvider";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,28 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} bg-white text-[#1A1A1A] antialiased`}>
         {children}
-
-        {/* Toast container (global) */}
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 3000,
-            style: {
-              background: "#0B1B2A",
-              color: "#fff",
-            },
-            success: {
-              style: {
-                background: "#1f7a4d",
-              },
-            },
-            error: {
-              style: {
-                background: "#b91c1c",
-              },
-            },
-          }}
-        />
+        <ToastProvider />
       </body>
     </html>
   );
