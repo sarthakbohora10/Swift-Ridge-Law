@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ChangeEvent, type FormEvent, useState } from "react";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import toast from "react-hot-toast";
 
@@ -11,42 +11,82 @@ const areaOptions = [
   "Tax-Aware Structuring",
 ];
 
-export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    area: "Corporate Governance",
-    message: "",
+type ContactForm = {
+  name: string;
+  email: string;
+  phone: string;
+  area: string;
+  message: string;
+};
+
+const initialForm: ContactForm = {
+  name: "",
+  email: "",
+  phone: "",
+  area: "Corporate Governance",
+  message: "",
+};
+
+const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "counsel@swiftridge.law";
+
+function buildMailto(form: ContactForm) {
+  const subject = `Website inquiry - ${form.area}`;
+  const body = [
+    `Name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Phone: ${form.phone || "Not provided"}`,
+    `Area: ${form.area}`,
+    "",
+    form.message,
+  ].join("\n");
+
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+async function submitContact(form: ContactForm) {
+  if (!contactEndpoint) {
+    window.location.href = buildMailto(form);
+    return "mailto";
+  }
+
+  const response = await fetch(contactEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(form),
   });
 
+  if (!response.ok) {
+    throw new Error("Contact endpoint failed");
+  }
+
+  return "endpoint";
+}
+
+export default function Contact() {
+  const [form, setForm] = useState<ContactForm>(initialForm);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    const toastId = toast.loading("Sending message...");
+
+    const toastId = toast.loading(contactEndpoint ? "Sending message..." : "Opening email draft...");
+
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (res.ok) {
-        toast.success("Message sent successfully!", { id: toastId });
-        setForm({ name: "", email: "", phone: "", area: "Corporate Governance", message: "" });
-      } else {
-        toast.error("Failed to send message.", { id: toastId });
-      }
+      const target = await submitContact(form);
+      toast.success(target === "mailto" ? "Email draft opened." : "Message sent successfully!", { id: toastId });
+      setForm(initialForm);
     } catch {
-      toast.error("Something went wrong.", { id: toastId });
+      toast.error("Failed to send message.", { id: toastId });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
@@ -106,6 +146,7 @@ export default function Contact() {
                 </label>
                 <input
                   name="email"
+                  type="email"
                   value={form.email}
                   onChange={handleChange}
                   required
@@ -171,7 +212,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-[#B8963E] hover:bg-[#a07e32] text-white px-8 py-4 rounded-full tracking-[0.18em] text-xs font-semibold transition"
+              className="bg-[#B8963E] hover:bg-[#a07e32] text-white px-8 py-4 rounded-full tracking-[0.18em] text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? "SENDING..." : "SUBMIT REQUEST"}
             </button>
