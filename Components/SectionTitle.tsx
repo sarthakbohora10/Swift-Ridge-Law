@@ -13,10 +13,16 @@ export default function SectionTitle({ title, sectionId, className = "" }: Props
 
   return (
     <div className="mb-6 md:mb-8 lg:mb-10">
-      <h2 className={`font-serif font-bold text-[#4A4243] text-[24px] md:text-[38px] lg:text-[57px] ${className}`}>{title}</h2>
+      <h2 className={`font-serif font-bold text-[#1A1A1A] text-2xl md:text-4xl lg:text-5xl ${className}`}>
+        {title}
+      </h2>
       <div
-        className="h-[3px] mt-2 transition-all duration-300 hidden md:block"
-        style={{ width: isActive ? 160 : 0, opacity: isActive ? 1 : 0, backgroundColor: "#112036" }}
+        className="h-px mt-3 transition-all duration-300"
+        style={{
+          width: isActive ? 160 : 0,
+          opacity: isActive ? 1 : 0,
+          backgroundColor: "#B8963E",
+        }}
       />
     </div>
   );

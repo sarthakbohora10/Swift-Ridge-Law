@@ -1,97 +1,91 @@
-import Image from "next/image";
-import boardRoom from "../assets/14.jpg";
-import handshake from "../assets/16.jpg";
-import legalDoc from "../assets/17.jpg";
-
-import StrategyIcon from "../assets/14.jpg";
-import HandsIcon from "../assets/16.jpg";
-import ClosingIcon from "../assets/17.jpg";
-
 import SectionTitle from "./SectionTitle";
 
-const phases = [
-  {
-    icon: StrategyIcon,
-    title: "Pre-Deal Strategy",
-    desc: "Helping businesses evaluate acquisitions, streamline transactions, and pursue growth through partnerships or joint ventures.",
-    img: boardRoom,
-  },
-  {
-    icon: HandsIcon,
-    title: "Deal Execution",
-    desc: "End-to-end deal support from due diligence and structuring to negotiation and closing.",
-    img: handshake,
-  },
-  {
-    icon: ClosingIcon,
-    title: "Post-Closing",
-    desc: "Ongoing post-closing support to ensure smooth integration, meet immediate legal needs, and maximize value.",
-    img: legalDoc,
-  },
+const transactionItems = [
+  "Pre-transaction restructuring to improve deal outcomes",
+  "Identifying and evaluating potential acquisition or merger targets",
+  "Alternative growth strategies, including joint ventures and capital raises",
+  "Full lifecycle deal support — from diligence through closing and post-closing integration",
+  "Sam often closes the acquisition transaction for a new client and continues to represent the client post-closing for corporate counsel needs.",
+];
+
+const philosophyItems = [
+  "Delivering high-value, outcome-oriented legal advice",
+  "Maintaining efficiency without institutional overhead",
+  "Building long-term advisory relationships, including recurring or family-office-style engagements",
 ];
 
 export default function Approach() {
   return (
     <section
       id="approach"
-      className="w-full bg-[#0B1B2A] py-24 md:py-32 text-white"
+      className="w-full bg-[#F8F7F3] py-24 md:py-32 text-[#1A1A1A]"
     >
-      <div className="w-full max-w-[95%] mx-auto px-6 md:px-14 lg:px-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-14 lg:px-20 space-y-20">
 
-        <SectionTitle title="Approach to Transactions" sectionId="approach" />
+        {/* ── Approach to Transactions ── */}
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
 
-        {/* DESCRIPTION */}
-        <p className="text-white/60 leading-relaxed text-center max-w-3xl mx-auto mt-6 mb-16 text-sm md:text-base">
-          Consistent with a modern, strategic M&A philosophy, transactions are approached not as isolated events,
-          but as meticulous multi-phase processes requiring foresight and precision.
-        </p>
+          {/* Left */}
+          <div className="md:sticky md:top-32 space-y-6">
+            <SectionTitle title="Approach to Transactions" sectionId="approach" />
+            <div className="w-12 h-0.5 bg-[#B8963E]" />
+            <p className="text-[#6B6561] leading-relaxed text-sm md:text-base">
+              Consistent with a modern, strategic M&A philosophy, Sam views transactions not as
+              isolated events, but as multi-phase processes requiring planning, positioning, and
+              execution.
+            </p>
+            <p className="text-[#1A1A1A] font-medium text-sm md:text-base">
+              He regularly advises clients on:
+            </p>
+          </div>
 
-        {/* TIMELINE STYLE LAYOUT */}
-        <div className="space-y-16">
-
-          {phases.map((p, i) => (
-            <div
-              key={i}
-              className={`flex flex-col md:flex-row items-center gap-10 md:gap-16
-              ${i % 2 === 1 ? "md:flex-row-reverse" : ""}`}
-            >
-
-              {/* IMAGE */}
-              <div className="flex-1 relative">
-                <div className="relative w-full h-[260px] md:h-[320px] rounded-2xl overflow-hidden border border-white/10">
-                  <Image
-                    src={p.img}
-                    alt={p.title}
-                    fill
-                    className="object-cover hover:scale-105 transition duration-500"
-                  />
-                </div>
-              </div>
-
-              {/* CONTENT */}
-              <div className="flex-1 space-y-4">
-
-                <div className="flex items-center gap-3">
-                  <Image src={p.icon} alt={p.title} width={28} height={28} />
-                  <span className="text-[#C9A84C] text-sm tracking-widest">
-                    0{i + 1}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl md:text-3xl font-serif font-semibold">
-                  {p.title}
-                </h3>
-
-                <div className="w-12 h-[2px] bg-[#C9A84C]" />
-
-                <p className="text-white/60 leading-relaxed text-sm md:text-base max-w-xl">
-                  {p.desc}
+          {/* Right — checklist */}
+          <ul className="flex flex-col divide-y divide-[#E6E4DE]">
+            {transactionItems.map((item, i) => (
+              <li key={i} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0 group">
+                <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full border border-[#B8963E] flex items-center justify-center">
+                  <span className="w-2 h-2 rounded-full bg-[#B8963E]" />
+                </span>
+                <p className="text-[#4A4744] text-sm md:text-base leading-relaxed group-hover:text-[#1A1A1A] transition">
+                  {item}
                 </p>
+              </li>
+            ))}
+          </ul>
 
-              </div>
+        </div>
 
-            </div>
-          ))}
+        {/* ── Engagement Philosophy ── */}
+        <div className="bg-[#0B2545] rounded-2xl px-8 md:px-14 py-12 md:py-16 grid md:grid-cols-2 gap-12 items-start">
+
+          {/* Left */}
+          <div className="space-y-6">
+            <p className="text-[#B8963E] uppercase tracking-[0.3em] text-xs font-medium">
+              Philosophy
+            </p>
+            <h3 className="text-white font-serif text-2xl md:text-3xl font-semibold leading-snug">
+              Engagement Philosophy
+            </h3>
+            <div className="w-12 h-0.5 bg-[#B8963E]" />
+            <p className="text-white/60 text-sm md:text-base leading-relaxed">
+              Sam operates at a premium but accessible tier for sophisticated transactional
+              counsel, with an emphasis on:
+            </p>
+          </div>
+
+          {/* Right — checklist */}
+          <ul className="flex flex-col divide-y divide-white/10 self-center">
+            {philosophyItems.map((item, i) => (
+              <li key={i} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
+                <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full border border-[#B8963E] flex items-center justify-center">
+                  <span className="w-2 h-2 rounded-full bg-[#B8963E]" />
+                </span>
+                <p className="text-white/70 text-sm md:text-base leading-relaxed hover:text-white transition">
+                  {item}
+                </p>
+              </li>
+            ))}
+          </ul>
 
         </div>
 
