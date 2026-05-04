@@ -5,7 +5,7 @@ import { useState } from "react";
 import logo from "../assets/logo.png";
 
 const links = [
-  "Home",
+  "About",
   "Professional Strengths",
   "Practice Areas",
   "Approach",
