@@ -120,9 +120,15 @@ export async function onRequestPost({ request, env }: PagesContext) {
   });
 
   if (!resendResponse.ok) {
-    const error = await resendResponse.text();
-    console.error("Resend contact email failed", error);
-    return jsonResponse({ error: "Email service failed to send the message." }, 502);
+    let resendError = "unknown";
+    try {
+      const body = await resendResponse.json() as { message?: string; name?: string };
+      resendError = body.message ?? body.name ?? resendError;
+    } catch {
+      resendError = await resendResponse.text().catch(() => "unknown");
+    }
+    console.error("Resend contact email failed", resendError);
+    return jsonResponse({ error: "Email service failed to send the message.", detail: resendError }, 502);
   }
 
   return jsonResponse({ ok: true });

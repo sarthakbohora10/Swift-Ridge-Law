@@ -21,6 +21,7 @@ type ContactForm = {
 
 type ContactResponse = {
   error?: string;
+  detail?: string;
 };
 
 const initialForm: ContactForm = {
@@ -49,7 +50,8 @@ async function submitContact(form: ContactForm) {
   }
 
   if (!response.ok) {
-    throw new Error(result.error || "Failed to send message.");
+    const msg = result.error || "Failed to send message.";
+    throw new Error(result.detail ? `${msg}: ${result.detail}` : msg);
   }
 }
 
