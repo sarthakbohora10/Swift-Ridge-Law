@@ -19,6 +19,10 @@ type ContactForm = {
   message: string;
 };
 
+type ContactResponse = {
+  error?: string;
+};
+
 const initialForm: ContactForm = {
   name: "",
   email: "",
@@ -27,40 +31,26 @@ const initialForm: ContactForm = {
   message: "",
 };
 
-const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "counsel@swiftridge.law";
-
-function buildMailto(form: ContactForm) {
-  const subject = `Website inquiry - ${form.area}`;
-  const body = [
-    `Name: ${form.name}`,
-    `Email: ${form.email}`,
-    `Phone: ${form.phone || "Not provided"}`,
-    `Area: ${form.area}`,
-    "",
-    form.message,
-  ].join("\n");
-
-  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "/api/contact";
 
 async function submitContact(form: ContactForm) {
-  if (!contactEndpoint) {
-    window.location.href = buildMailto(form);
-    return "mailto";
-  }
-
   const response = await fetch(contactEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(form),
   });
 
-  if (!response.ok) {
-    throw new Error("Contact endpoint failed");
+  let result: ContactResponse = {};
+
+  try {
+    result = await response.json();
+  } catch {
+    result = {};
   }
 
-  return "endpoint";
+  if (!response.ok) {
+    throw new Error(result.error || "Failed to send message.");
+  }
 }
 
 export default function Contact() {
@@ -76,14 +66,14 @@ export default function Contact() {
     e.preventDefault();
     setLoading(true);
 
-    const toastId = toast.loading(contactEndpoint ? "Sending message..." : "Opening email draft...");
+    const toastId = toast.loading("Sending message...");
 
     try {
-      const target = await submitContact(form);
-      toast.success(target === "mailto" ? "Email draft opened." : "Message sent successfully!", { id: toastId });
+      await submitContact(form);
+      toast.success("Message sent successfully!", { id: toastId });
       setForm(initialForm);
-    } catch {
-      toast.error("Failed to send message.", { id: toastId });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to send message.", { id: toastId });
     } finally {
       setLoading(false);
     }
