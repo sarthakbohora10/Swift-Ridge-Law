@@ -99,10 +99,10 @@ export default function About() {
             {/* Credential badge */}
             <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-sm border border-[#E6E4DE] rounded-xl px-5 py-4 shadow-lg">
               <p className="text-[10px] uppercase tracking-[0.3em] text-[#B8963E] font-medium mb-1">
-                Admitted · Colorado Bar 2015
+                TRUSTED LEGAL ADVISOR
               </p>
               <p className="text-[#1A1A1A] font-serif text-sm font-semibold">
-                Loyola University Chicago School of Law
+                Corporate, Startup & Investor Counsel
               </p>
             </div>
 
