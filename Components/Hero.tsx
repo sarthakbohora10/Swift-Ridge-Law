@@ -26,27 +26,27 @@ export default function Hero() {
       <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-white to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-14 lg:px-20 pt-28">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-14 lg:px-20 pt-32">
         <div className="max-w-2xl">
 
-          <p className="text-[#B8963E] uppercase tracking-[0.35em] text-sm mb-6 font-medium">
+          <p className="text-[#B8963E] uppercase tracking-[0.35em] text-xs md:text-sm mb-4 font-medium">
             Swift Ridge Law · Strategic Counsel
           </p>
 
-          <h1 className="text-[#1A1A1A] text-2xl md:text-6xl lg:text-7xl font-serif leading-tight font-semibold">
+          <h1 className="text-[#1A1A1A] text-4xl sm:text-5xl md:text-[3.25rem] lg:text-[3.75rem] font-serif leading-[1.05] font-semibold">
            STRATEGIC COUNSEL FOR
             <br />
             FOUNDERS, OPERATORS AND INVESTORS
           </h1>
 
-          <div className="w-16 h-0.5 bg-[#B8963E] mt-8 mb-8" />
+          <div className="w-16 h-0.5 bg-[#B8963E] mt-6 mb-6" />
 
-          <p className="text-[#6B6561] text-base md:text-lg leading-relaxed max-w-lg">
+          <p className="text-[#6B6561] text-sm md:text-base leading-relaxed max-w-lg">
             We provide founders, operators and investors with direct and expert
             legal counsel so you can resolve complex matters early and effectively.
           </p>
 
-          <div className="mt-12 flex flex-col sm:flex-row gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row gap-4">
             <a
               href="#practice-areas"
               className="px-8 py-4 rounded-full bg-[#B8963E] text-white font-semibold hover:bg-[#a07e32] transition text-center text-sm tracking-wide uppercase"
